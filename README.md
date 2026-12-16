@@ -25,10 +25,10 @@ I built this VMware home lab to simulate common Windows attack techniques, tune 
 * **Activity:** Scanned `10.100.102.13` with `nmap -sV` to verify that port `445/tcp` (`microsoft-ds`) was exposed, then ran repeated failed login attempts against the local `administrator` account using `netexec`.
 
 ### Evidence
-![Nmap Service Scan](screenshots/nmap-scan.jpg)
-![NetExec Failed SMB Logons](screenshots/brute-force%20attacks.jpg)
-![Wazuh Failed Logon Events](screenshots/attack-1.png)
-![Wazuh Event 4625 Details](screenshots/attack-1-log.jpg)
+![Nmap Service Scan](screenshots/nmap-scan.png.png)
+![NetExec Failed SMB Logons](screenshots/brute-force%20attacks.png.png)
+![Wazuh Failed Logon Events](screenshots/attack-1.png.png)
+![Wazuh Event 4625 Details](screenshots/attack-1-log.png.png)
 
 ### Tier 1 Triage
 * Correlated `STATUS_LOGON_FAILURE` responses in Kali with Windows Security **Event ID 4625** (`authentication-failure`) in Wazuh.
@@ -47,8 +47,8 @@ I built this VMware home lab to simulate common Windows attack techniques, tune 
 * **Activity:** Executed `powershell.exe` from `cmd.exe` under `admin-ior` using `-NoProfile -ExecutionPolicy Bypass -EncodedCommand` to launch `calc.exe` via Base64 encoding.
 
 ### Evidence
-![Encoded PowerShell Execution](screenshots/attack-2.jpg)
-![Wazuh Sysmon Process Details](screenshots/attack-2-log.png)
+![Encoded PowerShell Execution](screenshots/attack-2.png.png)
+![Wazuh Sysmon Process Details](screenshots/attack-2-log.png.png)
 
 ### Tier 1 Triage
 * Decoded the Base64 payload to identify the underlying command (`start calc.exe`) and assess risk.
@@ -67,8 +67,8 @@ I built this VMware home lab to simulate common Windows attack techniques, tune 
 * **Activity:** Created a persistent task named `WindowsHealthCheck` from an elevated `cmd.exe` prompt (`schtasks /create /tn "WindowsHealthCheck" /tr "C:\Windows\System32\calc.exe" /sc onlogon /ru System`), verified detection in Wazuh, and removed the task (`schtasks /delete /tn "WindowsHealthCheck" /f`) to leave the host clean.
 
 ### Evidence
-![Scheduled Task Creation](screenshots/attack-3-command.png)
-![Wazuh Scheduled Task Process Details](screenshots/attack-3-log.png)
+![Scheduled Task Creation](screenshots/attack-3-command.png.png)
+![Wazuh Scheduled Task Process Details](screenshots/attack-3-log.png.png)
 
 ### Tier 1 Triage
 * Inspected **Sysmon Event ID 1** in Wazuh to confirm the parent process (`C:\Windows\System32\cmd.exe`), executable (`C:\Windows\System32\schtasks.exe`), and full command-line arguments (`/create`, `/tn`, `/tr`, `/sc onlogon`, `/ru System`).
